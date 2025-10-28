@@ -1,9 +1,9 @@
 use arrayref::{array_ref, array_refs};
-use solana_program::program_pack::Pack;
 use solana_program::{
-    account_info::AccountInfo, program_error::ProgramError, program_option::COption, pubkey::Pubkey,
+    account_info::AccountInfo, program_error::ProgramError, program_option::COption,
+    program_pack::Pack, pubkey::Pubkey,
 };
-use spl_token_2022::extension::{BaseState, StateWithExtensions};
+use spl_token_2022_interface::extension::{BaseState, StateWithExtensions};
 
 pub fn unpack<S: BaseState + Pack>(
     account_data: &[u8],

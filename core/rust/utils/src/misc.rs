@@ -4,7 +4,8 @@ use solana_program::{
 };
 
 pub fn cmp_pubkeys(a: &Pubkey, b: &Pubkey) -> bool {
-    sol_memcmp(a.as_ref(), b.as_ref(), PUBKEY_BYTES) == 0
+    // SAFETY: `Pubkey` is `PUBKEY_BYTES` long
+    unsafe { sol_memcmp(a.as_ref(), b.as_ref(), PUBKEY_BYTES) == 0 }
 }
 
 #[cfg(test)]
